@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}svg{display:block}</style><body><script>
+// art.html#ad -> tek görsel çizer; render.ps1 hepsini PNG yapar.
+const defs=`<defs>
+<filter id="leather" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="4" seed="4" result="n"/><feDiffuseLighting in="n" surfaceScale="2.2" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1="1.25" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in"/></filter>
+<filter id="rock" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="6" seed="11" result="n"/><feDiffuseLighting in="n" surfaceScale="7" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1="1.3" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in"/></filter>
+<filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="5" seed="8" result="n"/><feColorMatrix in="n" values="0 0 0 0 .42  0 0 0 0 .26  0 0 0 0 .10  1.5 0 0 0 -.62" result="stain"/><feComposite in="stain" in2="SourceGraphic" operator="in" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="3" result="g"/><feColorMatrix in="g" values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 .5 0 0 -.17" result="gr"/><feComposite in="gr" in2="SourceGraphic" operator="in" result="gg"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/><feMergeNode in="gg"/></feMerge></filter>
+<filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="6"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+<filter id="b3"><feGaussianBlur stdDeviation="3"/></filter><filter id="b10" x="-100%" y="-60%" width="300%" height="220%"><feGaussianBlur stdDeviation="10"/></filter><filter id="b22" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".45" stop-color="#b98a34"/><stop offset="1" stop-color="#5f3f12"/></linearGradient>
+<linearGradient id="cov" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8432a"/><stop offset="1" stop-color="#5a1a12"/></linearGradient>
+<linearGradient id="pagesG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0dfb4"/><stop offset="1" stop-color="#a98a55"/></linearGradient>
+<linearGradient id="pl" x1="0" x2="1"><stop offset="0" stop-color="#c9ac74"/><stop offset=".12" stop-color="#e6d2a0"/><stop offset=".8" stop-color="#e2cc98"/><stop offset="1" stop-color="#8d6d3e"/></linearGradient>
+<linearGradient id="pr" x1="1" x2="0"><stop offset="0" stop-color="#c9ac74"/><stop offset=".12" stop-color="#e6d2a0"/><stop offset=".8" stop-color="#e2cc98"/><stop offset="1" stop-color="#8d6d3e"/></linearGradient>
+</defs>`;
+// Raidho rünü: yolculuk
+const R='M-26,-60 L-26,60 M-26,-56 L26,-26 L-24,4 M-8,-6 L28,60';
+const glyph=(x,y,s,lit)=>`<g transform="translate(${x},${y}) scale(${s})" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+${lit?`<path d="${R}" stroke="#2f9bff" stroke-width="34" opacity=".75" filter="url(#b10)"/>`:''}
+<path d="${R}" stroke="#fff" stroke-opacity=".45" stroke-width="15" transform="translate(3,3)"/><path d="${R}" stroke="#120d0a" stroke-width="15"/>
+${lit?`<path d="${R}" stroke="#3fa9ff" stroke-width="10"/><path d="${R}" stroke="#d8f3ff" stroke-width="4"/>`:`<path d="${R}" stroke="#2b2622" stroke-width="9"/>`}</g>`;
+const corner=(x,y,r)=>`<g transform="translate(${x},${y}) rotate(${r})"><path d="M0,0 H62 Q46,14 40,26 Q30,22 26,40 Q14,46 0,62Z" fill="url(#gold)" stroke="#3a240a" stroke-width="3"/><circle cx="15" cy="15" r="6" fill="#fbe9ab" stroke="#4b3110" stroke-width="2"/></g>`;
+// 300x380 kapak
+const cover=`<rect width="300" height="380" rx="8" fill="url(#cov)" filter="url(#leather)"/><rect width="300" height="380" rx="8" fill="none" stroke="#2a0c07" stroke-width="5"/>
+<rect x="24" y="24" width="252" height="332" fill="none" stroke="#2f0e08" stroke-width="6"/><rect x="24" y="24" width="252" height="332" fill="none" stroke="#c99a45" stroke-width="2.5"/>
+<circle cx="150" cy="190" r="88" fill="#3a100b" stroke="url(#gold)" stroke-width="11"/><circle cx="150" cy="190" r="74" fill="none" stroke="#c99a45" stroke-width="2" stroke-dasharray="3 9"/>
+${glyph(150,190,.88,1)}${corner(0,0,0)}${corner(300,0,90)}${corner(300,380,180)}${corner(0,380,270)}`;
+const stoneD='M150,8 C205,2 262,28 281,82 C302,140 290,214 262,262 C232,302 168,300 112,292 C54,282 14,246 10,184 C6,120 30,62 72,34 C96,18 122,12 150,8Z';
+const stone=lit=>`<path d="${stoneD}" transform="translate(8,16)" fill="#1c1b1d"/><path d="${stoneD}" fill="#9a958c" filter="url(#rock)"/><path d="${stoneD}" fill="none" stroke="#1d1a18" stroke-width="6"/><path d="M40,110 C52,62 98,26 150,22" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round" filter="url(#b3)"/>
+<path d="M60,246 L84,226" fill="none" stroke="#26211e" stroke-width="4"/>${glyph(148,152,1.25,lit)}`;
+const flourish=(x,y,f)=>`<g transform="translate(${x},${y}) scale(${f},1)" fill="none" stroke="#6b3a1c" stroke-width="3" opacity=".75"><path d="M0,0 H150 M0,0 C-14,-16 -34,-10 -30,4 C-26,16 -10,10 -14,0 M150,0 l12,-7 l12,7 l-12,7z"/></g>`;
+const art={
+ icon_book:[128,128,'0 0 512 512',`<ellipse cx="262" cy="446" rx="200" ry="32" fill="#000" opacity=".45" filter="url(#b10)"/>
+  <g transform="matrix(.98,-.2,.2,.98,58,96)"><g transform="translate(26,34)"><rect width="300" height="380" rx="8" fill="#451309"/></g>
+  <path d="M4,380 L30,410 H318 V34 L298,4Z" fill="url(#pagesG)"/>${[6,12,18,24].map(i=>`<path d="M${4+i},${380+i} H${298+i} V${4+i}" fill="none" stroke="#7b5c30" stroke-width="1.6"/>`).join('')}
+  <path d="M0,0 L-14,14 V384 L26,416 V380Z" fill="#6d2214" stroke="#2a0c07" stroke-width="4"/>${cover}
+  <path d="M262,168 H312 L334,196 V232 L312,214 H262Z" fill="url(#gold)" stroke="#3a240a" stroke-width="4"/><circle cx="284" cy="191" r="8" fill="#3a240a"/></g>`],
+ icon_tablet:[128,128,'0 0 512 512',`<g transform="translate(42,48) scale(1.42)">${stone(0)}</g>`],
+ icon_tablet_lit:[128,128,'0 0 512 512',`<g transform="translate(42,48) scale(1.42)">${stone(1)}</g>`],
+ tex_cover:[384,480,'0 0 300 380',cover],
+ tex_leather:[128,128,'0 0 200 200',`<rect width="200" height="200" fill="#7d2a1b" filter="url(#leather)"/>`],
+ tex_pages:[128,128,'0 0 128 128',`<rect width="128" height="128" fill="#e4d1a0"/>${[...Array(21)].map((_,i)=>`<rect y="${i*6+2}" width="128" height="${1+i%3*.6}" fill="#8a6a3c" opacity="${.45+i%4*.12}"/>`).join('')}`],
+ tex_stone:[256,256,'0 0 300 300',`<rect width="300" height="300" fill="#9a958c" filter="url(#rock)"/>${glyph(150,150,1.1,0)}`],
+ panel_stone:[640,340,'0 0 640 340',`<path id="p" d="M26,16 L180,8 L330,18 L500,6 L618,22 L632,120 L624,230 L634,316 L480,332 L320,324 L150,334 L14,318 L6,210 L16,110Z" fill="#6d6963" filter="url(#rock)"/><path d="M26,16 L180,8 L330,18 L500,6 L618,22 L632,120 L624,230 L634,316 L480,332 L320,324 L150,334 L14,318 L6,210 L16,110Z" fill="none" stroke="#15120f" stroke-width="6"/><rect x="34" y="34" width="572" height="272" fill="#14110f" opacity=".62"/><rect x="34" y="34" width="572" height="272" fill="none" stroke="#a89f90" stroke-opacity=".5" stroke-width="2"/>${glyph(92,170,1,1)}`],
+ book_open:[1120,740,'0 0 1120 740',`<rect x="14" y="22" width="1092" height="704" rx="16" fill="url(#cov)" filter="url(#leather)"/><rect x="14" y="22" width="1092" height="704" rx="16" fill="none" stroke="#1f0805" stroke-width="7"/><rect x="546" y="18" width="28" height="712" fill="#4a150d" stroke="#1f0805" stroke-width="3"/>
+  ${corner(16,24,0)}${corner(1104,24,90)}${corner(1104,724,180)}${corner(16,724,270)}
+  <g filter="url(#rough)"><path d="M50,60 H560 V694 H50Z" fill="#8f7143"/><path d="M560,60 H1070 V694 H560Z" fill="#8f7143"/><path d="M56,54 H560 V688 H56Z" fill="#b99b62"/><path d="M560,54 H1064 V688 H560Z" fill="#b99b62"/></g>
+  <g filter="url(#rough)"><path d="M62,50 C220,36 460,38 560,62 V690 C460,666 220,666 62,680Z" fill="url(#pl)" filter="url(#paper)"/><path d="M1058,50 C900,36 660,38 560,62 V690 C660,666 900,666 1058,680Z" fill="url(#pr)" filter="url(#paper)"/></g>
+  <path d="M560,60 V690" stroke="#2b1708" stroke-width="5" opacity=".75"/><path d="M560,60 V690" stroke="#2b1708" stroke-width="60" opacity=".22" filter="url(#b10)"/>
+  <g opacity=".10">${glyph(810,400,2.6,0)}</g>${flourish(320,122,1)}${flourish(300,122,-1)}${flourish(820,152,1)}${flourish(800,152,-1)}`]
+};
+const n=location.hash.slice(1),[w,h,vb,b]=art[n];document.body.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb}" preserveAspectRatio="none">${defs}${b}</svg>`;
+</script>
